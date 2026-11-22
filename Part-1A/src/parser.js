@@ -69,7 +69,7 @@ function isBlockStarter(line) {
  * compile – pure function: Markdown string → HTML string.
  * Deterministic: same input always yields same output (AC-18).
  */
-function compile(markdown) {
+function compile (markdown) {
   if (!markdown) return '';
 
   const lines = markdown.split('\n');
@@ -164,5 +164,6 @@ function compile(markdown) {
 
   return output.join('\n');
 }
+compile();
 
-export { compile };
+// export { compile };

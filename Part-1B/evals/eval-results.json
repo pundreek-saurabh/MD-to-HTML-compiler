@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-22T15:39:58.195Z",
+  "runAt": "2026-11-22T16:34:16.241Z",
   "mode": "simulation",
   "model": "simulation (cached)",
   "temperature": "N/A",
@@ -68,7 +68,7 @@
       "language": "javascript",
       "category": "security",
       "status": "OK",
-      "elapsedMs": 1,
+      "elapsedMs": 2,
       "result": {
         "findings": [
           {
@@ -261,7 +261,7 @@
       "language": "python",
       "category": "maintainability",
       "status": "OK",
-      "elapsedMs": 1,
+      "elapsedMs": 2,
       "result": {
         "findings": [
           {
@@ -292,7 +292,7 @@
       "language": "python",
       "category": "clean",
       "status": "OK",
-      "elapsedMs": 1,
+      "elapsedMs": 0,
       "result": {
         "findings": [
           {
@@ -343,7 +343,7 @@
       "language": "python",
       "category": "edge",
       "status": "OK",
-      "elapsedMs": 0,
+      "elapsedMs": 1,
       "result": {
         "findings": [
           {
@@ -366,7 +366,7 @@
       "language": "javascript",
       "category": "correctness",
       "status": "OK",
-      "elapsedMs": 1,
+      "elapsedMs": 0,
       "result": {
         "findings": [
           {
