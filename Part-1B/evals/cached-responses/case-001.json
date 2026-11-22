@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "critical",
+      "category": "security",
+      "line": 2,
+      "message": "SQL injection vulnerability: user input is concatenated directly into the query string.",
+      "suggestion": "Use parameterized queries or prepared statements: cursor.execute('SELECT * FROM users WHERE name = %s', (username,))"
+    }
+  ],
+  "summary": "Critical SQL injection vulnerability detected. Never concatenate user input into SQL queries. Use parameterized queries.",
+  "overall_quality": "poor"
+}

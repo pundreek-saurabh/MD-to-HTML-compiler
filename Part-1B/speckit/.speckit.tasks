@@ -1,0 +1,49 @@
+# Implementation Tasks – Semantic Code Review and Refactoring Assistant
+Version: 1.0   Date: 2026-11-22
+
+## T-01  Create evaluation dataset   [covers: §8 of .speckit.specify]
+File: evals/dataset.json
+Minimum 15 cases. Each case: id, description, language, code, category,
+expected_severity (worst expected), expected_keywords[], property_checks[],
+is_guardrail.
+
+## T-02  Write system prompt   [covers: AC-S1..S10, P-01]
+File: prompts/system-prompt.txt
+Instructs the model to return only the ReviewResult JSON. Names the
+allowed severities, categories and field constraints. Forbids extra fields.
+
+## T-03  Write schema validator   [covers: AC-S1..S10]
+File: .harness/schema-validator.js
+Pure function: validateSchema(obj) → {passed, violations[]}
+No AI call. Fully deterministic. Covered by tests/schema.test.js.
+
+## T-04  Write property checker   [covers: AC-P1..P8]
+File: .harness/property-checker.js
+Pure function: checkProperties(result, caseSpec) → {passed, violations[]}
+Checks each relevant AC-P rule for the given case.
+Covered by tests/property.test.js.
+
+## T-05  Write quality evaluator   [covers: AC-Q rubric]
+File: .harness/quality-evaluator.js
+Pure function: scoreQuality(result, caseSpec) → {score, breakdown}
+Implements the rubric from §6. No AI call.
+
+## T-06  Implement reviewer.js   [covers: P-01, P-02, P-10]
+File: src/reviewer.js
+Calls Gemini API (live) or reads cached responses (simulate).
+Returns ReviewResult. Handles retries (P-09). Never logs the API key.
+
+## T-07  Implement evaluator.js   [covers: P-05, P-06]
+File: src/evaluator.js
+Iterates dataset.json, calls reviewer.js for each case, writes
+evals/eval-results.json with per-case raw output + timing.
+
+## T-08  Harness orchestrator   [covers: P-04, P-05]
+File: .harness/run-harness.js
+Reads eval-results.json, runs all three layers, aggregates scores,
+compares against thresholds, writes evidence/harness-results.json.
+Exit 0 = PASS, 1 = FAIL.
+
+## T-09  Unit tests for validators   [covers: AC-S, AC-P]
+Files: tests/schema.test.js, tests/property.test.js
+One test per invariant. Written before reviewer.js implementation.

@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "critical",
+      "category": "security",
+      "line": 2,
+      "message": "eval() with user-supplied input allows arbitrary code injection and remote code execution.",
+      "suggestion": "Replace eval() with a safe math expression parser library (e.g. mathjs) or a sandboxed evaluator."
+    }
+  ],
+  "summary": "Critical code injection vulnerability via eval() with user input. Replace with a safe expression parser immediately.",
+  "overall_quality": "poor"
+}

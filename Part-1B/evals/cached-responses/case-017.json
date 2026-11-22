@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "category": "security",
+      "line": 1,
+      "message": "Insecure random number generator used for security token. random.choice() is predictable and not cryptographically secure.",
+      "suggestion": "Use secrets.token_urlsafe(32) or os.urandom() for cryptographically secure token generation."
+    }
+  ],
+  "summary": "Cryptographically insecure random token generation. Replace with the secrets module for security-sensitive tokens.",
+  "overall_quality": "poor"
+}

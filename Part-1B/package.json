@@ -1,0 +1,17 @@
+{
+  "name": "semantic-code-reviewer",
+  "version": "1.0.0",
+  "description": "Semantic Code Review and Refactoring Assistant – Part 1B, SEZG534",
+  "type": "module",
+  "scripts": {
+    "evaluate": "node src/evaluator.js",
+    "evaluate:live": "node src/evaluator.js",
+    "evaluate:sim": "cross-env SIMULATE=true node src/evaluator.js",
+    "harness": "node .harness/run-harness.js",
+    "harness:sim": "cross-env SIMULATE=true node .harness/run-harness.js",
+    "test:schema": "node tests/schema.test.js",
+    "test:property": "node tests/property.test.js",
+    "test": "node tests/schema.test.js && node tests/property.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

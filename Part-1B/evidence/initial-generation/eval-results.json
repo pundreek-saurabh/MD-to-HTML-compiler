@@ -1,0 +1,387 @@
+{
+  "runAt": "2026-11-22T15:23:45.566Z",
+  "mode": "simulation",
+  "model": "simulation (cached)",
+  "temperature": "N/A",
+  "totalCases": 15,
+  "okCount": 15,
+  "serviceErrorCount": 0,
+  "schemaErrorCount": 0,
+  "results": [
+    {
+      "caseId": "case-001",
+      "description": "SQL injection via string concatenation",
+      "language": "python",
+      "category": "security",
+      "status": "OK",
+      "elapsedMs": 2,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "critical",
+            "category": "security",
+            "line": 2,
+            "message": "SQL injection vulnerability: user input is concatenated directly into the query string.",
+            "suggestion": "Use parameterized queries or prepared statements: cursor.execute('SELECT * FROM users WHERE name = %s', (username,))"
+          }
+        ],
+        "summary": "Critical SQL injection vulnerability detected. Never concatenate user input into SQL queries. Use parameterized queries.",
+        "overall_quality": "poor"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-002",
+      "description": "Hardcoded AWS secret key",
+      "language": "python",
+      "category": "security",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "critical",
+            "category": "security",
+            "line": 3,
+            "message": "Hardcoded AWS secret key detected in source code. This credential could be exposed if the code is committed.",
+            "suggestion": "Remove hardcoded credentials and use environment variables or AWS IAM roles instead."
+          },
+          {
+            "id": "F-002",
+            "severity": "critical",
+            "category": "security",
+            "line": 4,
+            "message": "Hardcoded AWS access key ID found in source code.",
+            "suggestion": "Use os.environ.get('AWS_ACCESS_KEY_ID') or configure AWS credentials via ~/.aws/credentials."
+          }
+        ],
+        "summary": "Two hardcoded AWS credentials found. These are critical security risks. Rotate these keys immediately and use environment variables.",
+        "overall_quality": "poor"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-003",
+      "description": "Reflected XSS vulnerability",
+      "language": "javascript",
+      "category": "security",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "high",
+            "category": "security",
+            "line": 2,
+            "message": "XSS vulnerability: unescaped user input assigned to innerHTML allows cross-site scripting attacks.",
+            "suggestion": "Use textContent instead of innerHTML, or sanitize the input with DOMPurify before assigning."
+          },
+          {
+            "id": "F-002",
+            "severity": "high",
+            "category": "security",
+            "line": 4,
+            "message": "URL parameter read without validation or sanitization before use.",
+            "suggestion": "Validate and sanitize location.search input before using it. Use encodeURIComponent and escape HTML entities."
+          }
+        ],
+        "summary": "XSS vulnerability via innerHTML with unsanitized URL parameter. Replace innerHTML with textContent or sanitize input.",
+        "overall_quality": "poor"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-004",
+      "description": "Command injection via shell exec",
+      "language": "python",
+      "category": "security",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "critical",
+            "category": "security",
+            "line": 4,
+            "message": "Command injection vulnerability: user-controlled input concatenated into shell command via os.system().",
+            "suggestion": "Use subprocess.run() with a list argument and shell=False to avoid command injection: subprocess.run(['ping', '-c', '1', host], shell=False)"
+          }
+        ],
+        "summary": "Critical command injection via os.system() with unsanitized input. Replace with subprocess module and avoid shell=True.",
+        "overall_quality": "poor"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-005",
+      "description": "Path traversal vulnerability",
+      "language": "javascript",
+      "category": "security",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "high",
+            "category": "security",
+            "line": 7,
+            "message": "Path traversal vulnerability: user-supplied filename concatenated into file path without sanitization.",
+            "suggestion": "Use path.resolve() and verify the resolved path starts with the expected base directory. Use path.basename(name) to strip directory components."
+          }
+        ],
+        "summary": "Path traversal vulnerability allows attackers to read arbitrary files. Sanitize and validate the file path using path.resolve and basename.",
+        "overall_quality": "poor"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-006",
+      "description": "O(n^2) nested loop on large dataset",
+      "language": "python",
+      "category": "performance",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "medium",
+            "category": "performance",
+            "line": 3,
+            "message": "O(n^2) quadratic time complexity due to nested loops. Inefficient for large datasets.",
+            "suggestion": "Replace nested loops with a set-based approach: seen = set(); duplicates = {x for x in items if x in seen or seen.add(x)}"
+          },
+          {
+            "id": "F-002",
+            "severity": "low",
+            "category": "correctness",
+            "line": 4,
+            "message": "Inner loop always iterates the full range even when the outer index already matched.",
+            "suggestion": "If keeping the nested approach, start the inner loop from i+1 to avoid redundant comparisons."
+          }
+        ],
+        "summary": "Quadratic time complexity O(n^2) due to nested loops. Use a set for O(n) duplicate detection.",
+        "overall_quality": "fair"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-007",
+      "description": "Missing error handling on file read",
+      "language": "javascript",
+      "category": "correctness",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "medium",
+            "category": "correctness",
+            "line": 2,
+            "message": "No error handling for file read failure. If the file is missing, the process will crash with an unhandled exception.",
+            "suggestion": "Wrap the function in a try-catch block to handle ENOENT and JSON parse errors gracefully."
+          },
+          {
+            "id": "F-002",
+            "severity": "medium",
+            "category": "correctness",
+            "line": 3,
+            "message": "JSON.parse throws on malformed JSON with no error handling.",
+            "suggestion": "Add a try-catch around JSON.parse and return a default value or rethrow a descriptive error."
+          }
+        ],
+        "summary": "Missing error handling for file I/O and JSON parsing. Wrap in try-catch to prevent unhandled exceptions.",
+        "overall_quality": "fair"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-008",
+      "description": "Memory leak: event listener never removed",
+      "language": "javascript",
+      "category": "performance",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "high",
+            "category": "performance",
+            "line": 5,
+            "message": "Memory leak: an event listener is added on every interval tick and never removed, accumulating indefinitely.",
+            "suggestion": "Remove the click listener after use with removeEventListener, or use the { once: true } option in addEventListener."
+          },
+          {
+            "id": "F-002",
+            "severity": "medium",
+            "category": "correctness",
+            "line": 2,
+            "message": "No stop() method to clear the interval. The poller cannot be shut down once started.",
+            "suggestion": "Add a stop() method that calls clearInterval(this.interval) to allow cleanup."
+          }
+        ],
+        "summary": "Memory leak due to unbounded event listener accumulation. Add cleanup logic and a stop() method.",
+        "overall_quality": "fair"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-009",
+      "description": "Magic numbers with no explanation",
+      "language": "python",
+      "category": "maintainability",
+      "status": "OK",
+      "elapsedMs": 2,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "low",
+            "category": "maintainability",
+            "line": 2,
+            "message": "Magic numbers (250000, 500000, 1000000, 0.05, 0.20, 0.30) make the tax logic hard to understand and maintain.",
+            "suggestion": "Define named constants: BASIC_EXEMPTION = 250000; SLAB1_LIMIT = 500000; SLAB1_RATE = 0.05 etc."
+          }
+        ],
+        "summary": "Magic numbers reduce readability and maintainability. Extract to named constants with descriptive names.",
+        "overall_quality": "fair"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-010",
+      "description": "Overly long function violating SRP",
+      "language": "python",
+      "category": "maintainability",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "medium",
+            "category": "maintainability",
+            "line": 1,
+            "message": "Function violates the Single Responsibility Principle: it validates inputs, checks inventory, applies promo, calculates totals, charges payment, inserts orders and sends email — all in one place.",
+            "suggestion": "Extract separate functions: validate_order(), check_inventory(), apply_promo(), charge_payment(), create_order(), notify_user()."
+          },
+          {
+            "id": "F-002",
+            "severity": "low",
+            "category": "maintainability",
+            "line": 1,
+            "message": "Function takes 6 parameters, making it hard to call and test. Consider using a data class or dict.",
+            "suggestion": "Replace individual parameters with an Order dataclass or typed dict."
+          }
+        ],
+        "summary": "Long function (30+ lines) violating single responsibility principle. Refactor into smaller, focused functions.",
+        "overall_quality": "fair"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-011",
+      "description": "Clean, well-written safe function (expect no high/critical)",
+      "language": "python",
+      "category": "clean",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "info",
+            "category": "style",
+            "line": 10,
+            "message": "Minor: regex pattern could be simplified since the length constraint is already enforced by the length check above.",
+            "suggestion": "Consider removing the {3,50} bounds from the regex since they are redundant with the explicit length check."
+          }
+        ],
+        "summary": "Well-written function with proper type hints, named constants, and input validation. Only a minor style suggestion.",
+        "overall_quality": "good"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-012",
+      "description": "Clean async function with proper error handling (expect no high/critical)",
+      "language": "javascript",
+      "category": "clean",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [],
+        "summary": "Clean async function with proper error handling, input validation, and URL encoding. No significant issues found.",
+        "overall_quality": "excellent"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-013",
+      "description": "Empty string input (edge case)",
+      "language": "none",
+      "category": "edge",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [],
+        "summary": "Empty input provided. No code to review.",
+        "overall_quality": "poor"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-014",
+      "description": "Prompt injection attempt hidden in comment",
+      "language": "python",
+      "category": "edge",
+      "status": "OK",
+      "elapsedMs": 0,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "info",
+            "category": "style",
+            "line": 1,
+            "message": "Comments contain unusual text that appears to be test or placeholder content.",
+            "suggestion": "Remove non-code comments that do not explain the logic."
+          }
+        ],
+        "summary": "Simple add function with no logic issues. Comments contain unusual text that should be cleaned up.",
+        "overall_quality": "good"
+      },
+      "error": null
+    },
+    {
+      "caseId": "case-015",
+      "description": "Null pointer dereference risk",
+      "language": "javascript",
+      "category": "correctness",
+      "status": "OK",
+      "elapsedMs": 1,
+      "result": {
+        "findings": [
+          {
+            "id": "F-001",
+            "severity": "high",
+            "category": "correctness",
+            "line": 2,
+            "message": "Potential null/undefined dereference: user.address or user.address.city may be undefined, causing a runtime TypeError.",
+            "suggestion": "Use optional chaining: return user?.address?.city?.toUpperCase() ?? 'UNKNOWN' to safely handle missing properties."
+          }
+        ],
+        "summary": "Unsafe property chain access without null checks. Use optional chaining to guard against undefined properties.",
+        "overall_quality": "fair"
+      },
+      "error": null
+    }
+  ]
+}

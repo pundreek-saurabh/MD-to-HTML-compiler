@@ -1,0 +1,22 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "medium",
+      "category": "maintainability",
+      "line": 1,
+      "message": "Function violates the Single Responsibility Principle: it validates inputs, checks inventory, applies promo, calculates totals, charges payment, inserts orders and sends email \u2014 all in one place.",
+      "suggestion": "Extract separate functions: validate_order(), check_inventory(), apply_promo(), charge_payment(), create_order(), notify_user()."
+    },
+    {
+      "id": "F-002",
+      "severity": "low",
+      "category": "maintainability",
+      "line": 1,
+      "message": "Function takes 6 parameters, making it hard to call and test. Consider using a data class or dict.",
+      "suggestion": "Replace individual parameters with an Order dataclass or typed dict."
+    }
+  ],
+  "summary": "Long function (30+ lines) violating single responsibility principle. Refactor into smaller, focused functions.",
+  "overall_quality": "fair"
+}

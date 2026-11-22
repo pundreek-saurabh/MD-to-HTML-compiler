@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "low",
+      "category": "maintainability",
+      "line": 2,
+      "message": "Magic numbers (250000, 500000, 1000000, 0.05, 0.20, 0.30) make the tax logic hard to understand and maintain.",
+      "suggestion": "Define named constants: BASIC_EXEMPTION = 250000; SLAB1_LIMIT = 500000; SLAB1_RATE = 0.05 etc."
+    }
+  ],
+  "summary": "Magic numbers reduce readability and maintainability. Extract to named constants with descriptive names.",
+  "overall_quality": "fair"
+}

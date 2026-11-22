@@ -1,0 +1,28 @@
+# Clarification Log – Pure-Function Markdown-to-HTML Compiler
+Version: 1.0   Date: 2026-11-21
+
+## CL-01 – Output whitespace normalisation
+Q: Does the harness compare exact HTML strings or normalised strings?
+A: Exact string comparison for all acceptance criteria. compile() must
+   not emit trailing whitespace or extra newlines inside a tag. Each
+   block element is on its own line with no leading spaces in the output.
+
+## CL-02 – Nested inline styles
+Q: Must bold-inside-italic (`***text***`) be supported?
+A: Out of scope for v1.0. The spec covers only the cases in the AC table.
+   A combined `***` sequence will be treated as bold wrapping italic or
+   vice versa; exact nesting is a v2 concern.
+
+## CL-03 – Fenced code block delimiter
+Q: Must both ``` and ~~~ be supported as fenced code delimiters?
+A: Only triple-backtick (```) is in scope (AC-07). Tilde fences are out
+   of scope for v1.0.
+
+## CL-04 – Blank line handling in lists
+Q: Can a blank line appear inside a list?
+A: No. A blank line ends the current list block. Each `- ` or `N. ` on
+   consecutive lines (no blank between them) produces one `<ul>` or `<ol>`.
+
+## CL-05 – javascript: URL case sensitivity
+Q: Is `JavaScript:` (mixed case) also blocked?
+A: Yes. The check is case-insensitive (AC-16).

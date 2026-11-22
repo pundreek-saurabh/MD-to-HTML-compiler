@@ -1,0 +1,52 @@
+# Project Constitution – Pure-Function Markdown-to-HTML Compiler
+Version: 1.0   Author: AI-generated, student-reviewed   Date: 2026-11-21
+
+## Principles
+
+P-01  PURE-FUNCTION CORE
+      The markdown parser (src/parser.js) MUST be a pure function:
+      compile(markdown: string) → html: string.
+      No global state, no side-effects, no I/O inside compile().
+      Any two calls with identical input MUST return byte-identical output.
+
+P-02  LANGUAGE AND RUNTIME
+      Implementation language: JavaScript (ES2022 modules).
+      Runtime: Node.js ≥ 18. No build step or transpiler.
+      Browser-side code uses only the Fetch API and DOM APIs already in
+      the target browser; no bundler required for the editor UI.
+
+P-03  ZERO RUNTIME DEPENDENCIES FOR THE PARSER
+      src/parser.js MUST import nothing outside the Node.js standard
+      library. No third-party Markdown libraries (marked, unified, etc.).
+
+P-04  STANDARD LIBRARY ONLY FOR TESTS
+      Test files under tests/ use only Node.js built-in test runner
+      (node:test) and assert (node:assert/strict). No Jest, Mocha, etc.
+
+P-05  LINT GATE: NO VIOLATIONS
+      ESLint (config: .eslintrc.json, ruleset: eslint:recommended) MUST
+      pass with exit code 0 on src/. Zero suppressions (no eslint-disable
+      comments) are permitted in production source files.
+
+P-06  SECURITY GATE: NO HIGH/CRITICAL FINDINGS
+      Semgrep MUST pass on src/ with the p/javascript ruleset. Any finding
+      with severity HIGH or CRITICAL blocks acceptance. If semgrep is
+      unavailable, the harness falls back to retire.js for dependency scan.
+
+P-07  COVERAGE GATE
+      Node.js built-in coverage (--experimental-vm-modules or c8) MUST
+      show ≥ 90% line coverage for src/parser.js.
+
+P-08  SECRETS
+      No API keys, tokens, passwords or connection strings are committed.
+      Secret scan (gitleaks or trufflehog) runs on every harness execution.
+
+P-09  SPECIFICATION CHANGE RULE
+      Any change to acceptance criteria in speckit/ after the baseline tag
+      MUST be recorded in speckit/CHANGES.md with a reason before any
+      harness re-run.
+
+P-10  PROTECTED PATHS
+      tests/, .harness/, evals/ (if present) and speckit/ are protected.
+      The coding agent MUST NOT modify them. Only src/ and docs/ may
+      change during repair.

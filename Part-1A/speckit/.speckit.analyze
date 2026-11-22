@@ -1,0 +1,33 @@
+# Consistency Analysis – Pure-Function Markdown-to-HTML Compiler
+Version: 1.0   Date: 2026-11-21
+
+## Coverage Check
+
+| Task | Acceptance Criteria covered | Gap |
+|------|-----------------------------|-----|
+| T-01 | AC-01..AC-22 (22 tests)     | None |
+| T-02 | AC-01..AC-22                | None |
+| T-03 | NFR-02 (no I/O in compile)  | None |
+| T-04 | Problem statement           | None |
+| T-05 | P-05                        | None |
+| T-06 | P-05, P-06, P-07            | None |
+
+NFR-01 (< 100 ms) is covered by run-bench.js.
+NFR-03 (XSS safety) is covered by AC-15, AC-16 and run-security.js.
+
+## Purity Verification Plan
+
+Verified statically (lint) that compile() has no:
+- require() / import() calls
+- fs, net, http references
+- global mutations
+- Math.random(), Date.now() calls
+
+Verified dynamically by running compile(x) twice and asserting
+strict equality (AC-18 test).
+
+## Risk Log
+
+R-01 addressed: .eslintrc.json pins eslint:recommended only.
+R-02 addressed: run-security.js checks for semgrep; falls back gracefully.
+R-03 addressed: run-tests.js records coverage as SKIPPED if c8 absent.

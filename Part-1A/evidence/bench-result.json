@@ -1,0 +1,11 @@
+{
+  "gate": "benchmark",
+  "checkedAt": "2026-11-22T15:39:55.240Z",
+  "thresholdMs": 100,
+  "inputChars": 10000,
+  "runs": 10,
+  "avgMs": 1.546,
+  "maxMs": 3.502,
+  "passed": true,
+  "findings": []
+}

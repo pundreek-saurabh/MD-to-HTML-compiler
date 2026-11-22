@@ -1,0 +1,6 @@
+node_modules/
+.mentor/
+*.env
+.env.*
+*.log
+coverage/

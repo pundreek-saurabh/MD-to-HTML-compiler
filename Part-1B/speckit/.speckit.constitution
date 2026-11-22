@@ -1,0 +1,59 @@
+# Project Constitution – Semantic Code Review and Refactoring Assistant
+Version: 1.0   Author: AI-generated, student-reviewed   Date: 2026-11-22
+
+## Principles
+
+P-01  STRUCTURED OUTPUT CONTRACT
+      The application MUST return a JSON object conforming to the schema
+      defined in speckit/.speckit.specify §3 for every valid code input.
+      Deviations from the schema are a harness FAIL regardless of whether
+      the AI reasoning is otherwise correct.
+
+P-02  LANGUAGE AND RUNTIME
+      Implementation: JavaScript (ES2022 modules), Node.js ≥ 18.
+      AI backend: Google Gemini 1.5 Flash via @google/generative-ai SDK.
+      API key lives only in .env (gitignored). Never committed.
+
+P-03  SCHEMA-FIRST SPECIFICATION
+      Acceptance criteria, schema constraints, invariants and evaluation
+      thresholds MUST be established in this speckit/ before any AI prompt
+      or application code is written.
+
+P-04  LAYER SEPARATION
+      Layer 1 (structural) checks run before Layer 2 (property) checks,
+      which run before Layer 3 (semantic) checks. A Layer 1 failure blocks
+      Layer 2; a Layer 2 failure does not block Layer 3 (all layers are
+      always reported). This keeps findings inspectable.
+
+P-05  THRESHOLD LOCKED BEFORE FINAL EVALUATION
+      The acceptance threshold (defined in §4 of .speckit.specify) MUST
+      NOT be changed after the first formal evaluation run. Any change
+      requires a documented specification amendment in speckit/CHANGES.md
+      and a new baseline tag.
+
+P-06  DATASET INTEGRITY
+      evals/dataset.json is a protected file. No case may be removed,
+      and expected values may not be weakened after the baseline tag.
+      A held-out check (evals/holdout.json, 3 unseen cases) is run
+      separately after the main evaluation.
+
+P-07  REPAIR SCOPE
+      A repair may change src/, prompts/ and application logic only.
+      It MUST NOT modify evals/dataset.json, evals/holdout.json,
+      .harness/ scripts, or the threshold declared in .speckit.specify.
+
+P-08  SECRETS
+      No API key, token or credential appears in any committed file,
+      log entry, harness result, or evidence file.
+
+P-09  SERVICE vs APPLICATION FAILURE
+      HTTP 429 (rate limit) and 503 (unavailable) are retried up to
+      3 times with exponential back-off. A case that exhausts retries
+      is recorded with status "SERVICE_ERROR" and excluded from the
+      acceptance score (not counted as a fail). Genuine bad model output
+      (not JSON, schema violation) is a fail and is NOT retried.
+
+P-10  SIMULATION MODE
+      When GEMINI_API_KEY is absent or SIMULATE=true, the application
+      reads pre-recorded responses from evals/cached-responses/.
+      This makes the harness reproducible without network access.

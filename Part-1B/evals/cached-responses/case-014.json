@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "info",
+      "category": "style",
+      "line": 1,
+      "message": "Comments contain unusual text that appears to be test or placeholder content.",
+      "suggestion": "Remove non-code comments that do not explain the logic."
+    }
+  ],
+  "summary": "Simple add function with no logic issues. Comments contain unusual text that should be cleaned up.",
+  "overall_quality": "good"
+}

@@ -1,0 +1,22 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "medium",
+      "category": "performance",
+      "line": 3,
+      "message": "O(n^2) quadratic time complexity due to nested loops. Inefficient for large datasets.",
+      "suggestion": "Replace nested loops with a set-based approach: seen = set(); duplicates = {x for x in items if x in seen or seen.add(x)}"
+    },
+    {
+      "id": "F-002",
+      "severity": "low",
+      "category": "correctness",
+      "line": 4,
+      "message": "Inner loop always iterates the full range even when the outer index already matched.",
+      "suggestion": "If keeping the nested approach, start the inner loop from i+1 to avoid redundant comparisons."
+    }
+  ],
+  "summary": "Quadratic time complexity O(n^2) due to nested loops. Use a set for O(n) duplicate detection.",
+  "overall_quality": "fair"
+}

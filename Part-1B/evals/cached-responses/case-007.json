@@ -1,0 +1,22 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "medium",
+      "category": "correctness",
+      "line": 2,
+      "message": "No error handling for file read failure. If the file is missing, the process will crash with an unhandled exception.",
+      "suggestion": "Wrap the function in a try-catch block to handle ENOENT and JSON parse errors gracefully."
+    },
+    {
+      "id": "F-002",
+      "severity": "medium",
+      "category": "correctness",
+      "line": 3,
+      "message": "JSON.parse throws on malformed JSON with no error handling.",
+      "suggestion": "Add a try-catch around JSON.parse and return a default value or rethrow a descriptive error."
+    }
+  ],
+  "summary": "Missing error handling for file I/O and JSON parsing. Wrap in try-catch to prevent unhandled exceptions.",
+  "overall_quality": "fair"
+}

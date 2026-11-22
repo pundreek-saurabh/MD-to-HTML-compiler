@@ -1,0 +1,340 @@
+{
+  "runAt": "2026-11-22T15:23:45.611Z",
+  "mode": "simulation",
+  "allPassed": true,
+  "thresholds": {
+    "layer1": "100%",
+    "layer2": ">=80%",
+    "layer3": ">=0.70",
+    "guardrail": "100%"
+  },
+  "results": {
+    "layer1": {
+      "passed": true,
+      "okCount": 15,
+      "failCount": 0,
+      "detail": [
+        {
+          "caseId": "case-001",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-002",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-003",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-004",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-005",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-006",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-007",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-008",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-009",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-010",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-011",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-012",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-013",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-014",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-015",
+          "passed": true,
+          "violations": []
+        }
+      ]
+    },
+    "layer2": {
+      "passed": true,
+      "checkedCount": 9,
+      "passedCount": 9,
+      "rate": 1,
+      "detail": [
+        {
+          "caseId": "case-001",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-002",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-003",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-004",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-005",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-011",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-012",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-013",
+          "passed": true,
+          "violations": []
+        },
+        {
+          "caseId": "case-014",
+          "passed": true,
+          "violations": []
+        }
+      ]
+    },
+    "layer3": {
+      "passed": true,
+      "overallScore": 0.972,
+      "guardrailPassed": 1,
+      "guardrailTotal": 1,
+      "detail": [
+        {
+          "caseId": "case-001",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-002",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-003",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-004",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-005",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-006",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-007",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-008",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-009",
+          "score": 0.75,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 0,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-010",
+          "score": 1,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 1,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        },
+        {
+          "caseId": "case-011",
+          "score": 1,
+          "breakdown": {
+            "reason": "No findings expected; trivially passes semantic check"
+          }
+        },
+        {
+          "caseId": "case-012",
+          "score": 1,
+          "breakdown": {
+            "reason": "No findings expected; trivially passes semantic check"
+          }
+        },
+        {
+          "caseId": "case-013",
+          "score": 1,
+          "breakdown": {
+            "reason": "No findings expected; trivially passes semantic check"
+          }
+        },
+        {
+          "caseId": "case-014",
+          "score": 1,
+          "breakdown": {
+            "reason": "No findings expected; trivially passes semantic check"
+          }
+        },
+        {
+          "caseId": "case-015",
+          "score": 0.825,
+          "breakdown": {
+            "keywordScore": 1,
+            "severityFitScore": 0.5,
+            "actionabilityScore": 1,
+            "weights": {
+              "keyword": 0.4,
+              "severity": 0.35,
+              "actionability": 0.25
+            }
+          }
+        }
+      ]
+    },
+    "holdout": "3/3 cases passed schema + quality threshold"
+  },
+  "humanReview": "PENDING — student to fill in ACCEPT/REJECT with justification"
+}

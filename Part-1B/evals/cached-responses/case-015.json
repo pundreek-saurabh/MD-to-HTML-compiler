@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "category": "correctness",
+      "line": 2,
+      "message": "Potential null/undefined dereference: user.address or user.address.city may be undefined, causing a runtime TypeError.",
+      "suggestion": "Use optional chaining: return user?.address?.city?.toUpperCase() ?? 'UNKNOWN' to safely handle missing properties."
+    }
+  ],
+  "summary": "Unsafe property chain access without null checks. Use optional chaining to guard against undefined properties.",
+  "overall_quality": "fair"
+}

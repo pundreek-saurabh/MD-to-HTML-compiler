@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "category": "correctness",
+      "line": 2,
+      "message": "Recursive factorial function has no base case, causing infinite recursion and stack overflow for any input.",
+      "suggestion": "Add a base case: if (n <= 1) return 1; before the recursive call. Also validate that n is a non-negative integer."
+    }
+  ],
+  "summary": "Missing base case in recursive function causes infinite recursion and stack overflow. Add termination condition.",
+  "overall_quality": "poor"
+}

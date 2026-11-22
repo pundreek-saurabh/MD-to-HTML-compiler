@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "category": "security",
+      "line": 7,
+      "message": "Path traversal vulnerability: user-supplied filename concatenated into file path without sanitization.",
+      "suggestion": "Use path.resolve() and verify the resolved path starts with the expected base directory. Use path.basename(name) to strip directory components."
+    }
+  ],
+  "summary": "Path traversal vulnerability allows attackers to read arbitrary files. Sanitize and validate the file path using path.resolve and basename.",
+  "overall_quality": "poor"
+}

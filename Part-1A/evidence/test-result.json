@@ -1,0 +1,13 @@
+{
+  "gate": "tests",
+  "tool": "node:assert/strict (standalone runner)",
+  "checkedAt": "2026-11-22T15:39:55.222Z",
+  "passed": true,
+  "passCount": 26,
+  "failCount": 0,
+  "coveragePassed": null,
+  "coverageSkipped": true,
+  "stdout": "  ok 1 - AC-01: H1 heading\n  ok 2 - AC-02: H2 heading\n  ok 3 - AC-03: H3 heading\n  ok 4 - AC-19: H4 heading\n  ok 5 - AC-20: H5 heading\n  ok 6 - AC-04: bold\n  ok 7 - AC-05: italic\n  ok 8 - AC-06: inline code\n  ok 9 - AC-21: strikethrough\n  ok 10 - AC-07: fenced code block\n  ok 11 - AC-08: unordered list single item\n  ok 12 - AC-08: unordered list multiple items\n  ok 13 - AC-09: ordered list single item\n  ok 14 - AC-09: ordered list multiple items\n  ok 15 - AC-10: blockquote\n  ok 16 - AC-11: horizontal rule\n  ok 17 - AC-14: paragraph\n  ok 18 - AC-22: multiple paragraphs separated by blank line\n  ok 19 - AC-12: hyperlink\n  ok 20 - AC-13: image\n  ok 21 - AC-15: raw <script> tag is escaped, not executed\n  ok 22 - AC-16: javascript: href is blocked (lowercase)\n  ok 23 - AC-16: javascript: href is blocked (mixed case)\n  ok 24 - AC-17: empty string returns empty string\n  ok 25 - AC-18: determinism – same input returns identical output twice\n  ok 26 - AC-18: determinism – complex document is stable\n\n# tests 26\n# pass  26\n# fail  0\n\nAll tests passed.\n",
+  "stderr": "",
+  "findings": []
+}

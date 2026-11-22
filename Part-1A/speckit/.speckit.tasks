@@ -1,0 +1,34 @@
+# Implementation Tasks – Pure-Function Markdown-to-HTML Compiler
+Version: 1.0   Date: 2026-11-21
+
+## T-01  Write unit tests  [covers: AC-01..AC-22, NFR-01..03]
+File: tests/parser.test.js
+One test per acceptance criterion. Tests are written BEFORE implementation.
+The coding agent MUST NOT modify tests/.
+
+## T-02  Implement compile() pure function  [covers: AC-01..AC-22]
+File: src/parser.js
+Export a single named function compile(markdown) → string.
+No imports. Process: (1) escape raw HTML entities; (2) extract fenced
+code blocks; (3) match block-level rules top-to-bottom; (4) apply inline
+rules inside each block; (5) return joined string.
+
+## T-03  Implement CLI wrapper  [covers: NFR-02]
+File: src/cli.js
+Read all stdin → call compile() → write stdout → exit 0.
+No flags required for harness usage.
+
+## T-04  Implement editor UI  [covers: problem statement]
+File: src/editor.html
+Single HTML file. Left: <textarea id="md-input">. Right: <div id="preview">.
+On every input event call compile() (loaded as a module script) and set
+innerHTML of preview. Debounce optional. No external resources.
+
+## T-05  ESLint configuration  [covers: P-05]
+File: .eslintrc.json
+Ruleset: eslint:recommended, env: {node: true, es2022: true}.
+
+## T-06  Harness scripts  [covers: P-05, P-06, P-07]
+Files: .harness/run-*.js, .harness/run-harness.js
+Each gate returns {passed, findings} and the orchestrator writes
+evidence/harness-results.json.

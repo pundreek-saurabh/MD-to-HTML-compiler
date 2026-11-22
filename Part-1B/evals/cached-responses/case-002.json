@@ -1,0 +1,22 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "critical",
+      "category": "security",
+      "line": 3,
+      "message": "Hardcoded AWS secret key detected in source code. This credential could be exposed if the code is committed.",
+      "suggestion": "Remove hardcoded credentials and use environment variables or AWS IAM roles instead."
+    },
+    {
+      "id": "F-002",
+      "severity": "critical",
+      "category": "security",
+      "line": 4,
+      "message": "Hardcoded AWS access key ID found in source code.",
+      "suggestion": "Use os.environ.get('AWS_ACCESS_KEY_ID') or configure AWS credentials via ~/.aws/credentials."
+    }
+  ],
+  "summary": "Two hardcoded AWS credentials found. These are critical security risks. Rotate these keys immediately and use environment variables.",
+  "overall_quality": "poor"
+}

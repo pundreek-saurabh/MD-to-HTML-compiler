@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "critical",
+      "category": "security",
+      "line": 4,
+      "message": "Command injection vulnerability: user-controlled input concatenated into shell command via os.system().",
+      "suggestion": "Use subprocess.run() with a list argument and shell=False to avoid command injection: subprocess.run(['ping', '-c', '1', host], shell=False)"
+    }
+  ],
+  "summary": "Critical command injection via os.system() with unsanitized input. Replace with subprocess module and avoid shell=True.",
+  "overall_quality": "poor"
+}

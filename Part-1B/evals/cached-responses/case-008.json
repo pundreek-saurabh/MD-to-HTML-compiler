@@ -1,0 +1,22 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "category": "performance",
+      "line": 5,
+      "message": "Memory leak: an event listener is added on every interval tick and never removed, accumulating indefinitely.",
+      "suggestion": "Remove the click listener after use with removeEventListener, or use the { once: true } option in addEventListener."
+    },
+    {
+      "id": "F-002",
+      "severity": "medium",
+      "category": "correctness",
+      "line": 2,
+      "message": "No stop() method to clear the interval. The poller cannot be shut down once started.",
+      "suggestion": "Add a stop() method that calls clearInterval(this.interval) to allow cleanup."
+    }
+  ],
+  "summary": "Memory leak due to unbounded event listener accumulation. Add cleanup logic and a stop() method.",
+  "overall_quality": "fair"
+}

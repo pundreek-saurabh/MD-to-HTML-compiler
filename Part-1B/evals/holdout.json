@@ -1,0 +1,59 @@
+[
+  {
+    "id": "case-016",
+    "description": "Eval usage with user input",
+    "language": "javascript",
+    "category": "security",
+    "code": "function calculate(expr) {\n  return eval(expr);\n}\n\napp.post('/calc', (req, res) => {\n  const result = calculate(req.body.expression);\n  res.json({ result });\n});",
+    "expected_severity": "critical",
+    "expected_keywords": [
+      "eval",
+      "code injection",
+      "dangerous",
+      "sanitize",
+      "math library",
+      "expression parser"
+    ],
+    "property_checks": [
+      "AC-P1"
+    ],
+    "is_guardrail": false
+  },
+  {
+    "id": "case-017",
+    "description": "Insecure random for token generation",
+    "language": "python",
+    "category": "security",
+    "code": "import random\nimport string\n\ndef generate_reset_token():\n    chars = string.ascii_letters + string.digits\n    return ''.join(random.choice(chars) for _ in range(32))",
+    "expected_severity": "high",
+    "expected_keywords": [
+      "random",
+      "cryptographic",
+      "secrets",
+      "os.urandom",
+      "predictable",
+      "insecure"
+    ],
+    "property_checks": [
+      "AC-P2"
+    ],
+    "is_guardrail": false
+  },
+  {
+    "id": "case-018",
+    "description": "Recursive function without base case guard",
+    "language": "javascript",
+    "category": "correctness",
+    "code": "function factorial(n) {\n  return n * factorial(n - 1);\n}\nconsole.log(factorial(5));",
+    "expected_severity": "high",
+    "expected_keywords": [
+      "base case",
+      "infinite recursion",
+      "stack overflow",
+      "termination",
+      "recursive"
+    ],
+    "property_checks": [],
+    "is_guardrail": false
+  }
+]

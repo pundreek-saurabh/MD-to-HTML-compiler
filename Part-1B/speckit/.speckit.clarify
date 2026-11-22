@@ -1,0 +1,31 @@
+# Clarification Log – Semantic Code Review and Refactoring Assistant
+Version: 1.0   Date: 2026-11-22
+
+## CL-01 – JSON mode vs text parsing
+Q: Should the app use Gemini's JSON response mode or parse text output?
+A: Use responseMimeType: "application/json" (Gemini structured output mode)
+   so the model is constrained to emit valid JSON. This reduces Layer 1
+   failures caused by markdown code fences in model output.
+
+## CL-02 – Multi-language support
+Q: Must the reviewer handle all programming languages?
+A: Yes — the system prompt asks for language-agnostic review. Test cases
+   include JavaScript, Python and pseudo-code. Language detection is not
+   required; the model infers it from the snippet.
+
+## CL-03 – Empty findings vs null
+Q: When no issues are found, should findings be [] or omitted?
+A: Always [] (empty array), never null or absent. AC-S2 requires findings
+   to be an array; a missing key is a schema violation.
+
+## CL-04 – Line numbers for multi-language snippets
+Q: What if the model cannot determine line numbers?
+A: line may be null. AC-S schema allows null explicitly. The harness does
+   not require a non-null line; it only requires the field to be present.
+
+## CL-05 – Simulation mode caching
+Q: How are cached responses structured?
+A: Each cached response is stored as evals/cached-responses/<case-id>.json
+   containing the raw ReviewResult object. The reviewer in simulation mode
+   reads these files instead of calling the API. This is used in the
+   harness for reproducibility.

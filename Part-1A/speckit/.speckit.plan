@@ -1,0 +1,39 @@
+# Technical Plan – Pure-Function Markdown-to-HTML Compiler
+Version: 1.0   Date: 2026-11-21
+
+## Architecture
+
+```
+src/
+  parser.js      – pure compile(md) → html  (no imports)
+  cli.js         – reads stdin, calls compile(), writes stdout
+  editor.html    – single-file browser UI: textarea left, iframe right
+tests/
+  parser.test.js – node:test unit tests (one per AC)
+.harness/
+  run-lint.js    – ESLint gate
+  run-security.js– Semgrep/retire.js gate  
+  run-tests.js   – test runner + coverage gate
+  run-bench.js   – performance benchmark (NFR-01)
+  run-harness.js – orchestrator: lint → security → tests → bench
+                   writes evidence/harness-results.json
+```
+
+## Task Order
+
+1. Write tests/ from acceptance criteria (spec-first).
+2. Implement src/parser.js (AI-assisted, spec-fed).
+3. Implement src/cli.js.
+4. Implement src/editor.html.
+5. Freeze harness and tests (baseline tag).
+6. Run harness; collect evidence.
+7. Repair if needed; re-run.
+8. Human review; write harness-log.md.
+
+## Risks
+
+R-01  ESLint config mismatch → pin to eslint@8 to avoid flat-config issues.
+R-02  Semgrep unavailable on student machine → harness detects and skips,
+      records as "SKIPPED (semgrep not found)" not PASS.
+R-03  Coverage tool unavailability → harness uses c8 if available, else
+      records "SKIPPED".

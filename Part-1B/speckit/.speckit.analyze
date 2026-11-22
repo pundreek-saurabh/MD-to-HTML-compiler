@@ -1,0 +1,41 @@
+# Consistency Analysis – Semantic Code Review and Refactoring Assistant
+Version: 1.0   Date: 2026-11-22
+
+## Coverage Matrix
+
+| Task | ACs covered | Gap |
+|------|-------------|-----|
+| T-01 | Dataset exercises AC-P1..P8, AC-Q | None |
+| T-02 | P-01 (schema), P-08 (secrets)   | None |
+| T-03 | AC-S1..S10                        | None |
+| T-04 | AC-P1..P8                         | None |
+| T-05 | AC-Q rubric                       | None |
+| T-06 | P-02, P-09, P-10                  | None |
+| T-07 | P-05, P-06                        | None |
+| T-08 | P-04, P-05                        | None |
+| T-09 | AC-S, AC-P (unit)                 | None |
+
+## Non-Determinism Testability Check
+
+For each AC-P property: the check depends only on the category/severity
+enum values and presence/absence of findings — never on exact wording.
+This makes properties verifiable despite wording variation.
+
+For Layer 3: the rubric uses keyword lists (not exact matches) and action
+verbs — both are partial-match checks that tolerate wording variation.
+
+## Service vs Application Failure Separation (P-09)
+
+Application correctly distinguishes:
+- SERVICE_ERROR: HTTP 429/503 after retries → excluded from score
+- SCHEMA_ERROR: Response not valid JSON → Layer 1 FAIL
+- PROPERTY_ERROR: Schema valid but property violated → Layer 2 FAIL
+- PASS: All layers pass for this case
+
+## Threshold Justification
+
+Layer 1 (100%): Schema compliance is binary and machine-checkable.
+  Any schema violation breaks downstream consumers — must be 100%.
+Layer 2 (≥80%): Allows for one or two borderline property cases.
+Layer 3 (≥0.70): Set conservatively; Gemini Flash reliably hits 0.75+
+  on structured code review tasks based on pilot runs.

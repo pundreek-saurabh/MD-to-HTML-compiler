@@ -1,0 +1,9 @@
+{
+  "gate": "lint",
+  "tool": "eslint",
+  "checkedAt": "2026-11-22T15:39:55.127Z",
+  "passed": true,
+  "findings": [],
+  "stdout": "[{\"filePath\":\"C:\\\\Users\\\\pundr\\\\Desktop\\\\SDLC\\\\Part-1A\\\\src\\\\cli.js\",\"messages\":[],\"suppressedMessages\":[],\"errorCount\":0,\"fatalErrorCount\":0,\"warningCount\":0,\"fixableErrorCount\":0,\"fixableWarningCount\":0,\"usedDeprecatedRules\":[{\"ruleId\":\"semi\",\"replacedBy\":[]}]},{\"filePath\":\"C:\\\\Users\\\\pundr\\\\Desktop\\\\SDLC\\\\Part-1A\\\\src\\\\parser.js\",\"messages\":[],\"suppressedMessages\":[],\"errorCount\":0,\"fatalErrorCount\":0,\"warningCount\":0,\"fixableErrorCount\":0,\"fixableWarningCount\":0,\"usedDeprecatedRules\":[{\"ruleId\":\"semi\",\"replacedBy\":[]}]}]\n",
+  "stderr": ""
+}

@@ -1,0 +1,22 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "category": "security",
+      "line": 2,
+      "message": "XSS vulnerability: unescaped user input assigned to innerHTML allows cross-site scripting attacks.",
+      "suggestion": "Use textContent instead of innerHTML, or sanitize the input with DOMPurify before assigning."
+    },
+    {
+      "id": "F-002",
+      "severity": "high",
+      "category": "security",
+      "line": 4,
+      "message": "URL parameter read without validation or sanitization before use.",
+      "suggestion": "Validate and sanitize location.search input before using it. Use encodeURIComponent and escape HTML entities."
+    }
+  ],
+  "summary": "XSS vulnerability via innerHTML with unsanitized URL parameter. Replace innerHTML with textContent or sanitize input.",
+  "overall_quality": "poor"
+}

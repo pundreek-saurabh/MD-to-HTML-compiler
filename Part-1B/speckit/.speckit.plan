@@ -1,0 +1,48 @@
+# Technical Plan – Semantic Code Review and Refactoring Assistant
+Version: 1.0   Date: 2026-11-22
+
+## Architecture
+
+```
+src/
+  reviewer.js        – ReviewResult review(code: string, opts?) → Promise<ReviewResult>
+                       opts: { simulate: bool, caseId: string }
+  evaluator.js       – runs dataset.json through reviewer, writes eval-results.json
+prompts/
+  system-prompt.txt  – locked system instruction for Gemini
+evals/
+  dataset.json        – 15 evaluation cases (protected)
+  holdout.json        – 3 held-out cases (protected)
+  cached-responses/   – pre-recorded AI responses for simulation mode
+  eval-results.json   – written by evaluator.js
+.harness/
+  schema-validator.js  – Layer 1: JSON schema checks
+  property-checker.js  – Layer 2: behavioural invariants
+  quality-evaluator.js – Layer 3: semantic rubric scoring
+  run-eval.js          – single-case orchestrator
+  run-harness.js       – full pipeline: eval → L1 → L2 → L3 → score → verdict
+tests/
+  schema.test.js       – unit tests for schema-validator (node:assert)
+  property.test.js     – unit tests for property-checker (node:assert)
+```
+
+## Task Order (spec-first)
+
+1. Write speckit/ artifacts (done).
+2. Create evals/dataset.json (15 cases + 3 holdout).
+3. Write prompts/system-prompt.txt.
+4. Write harness validators (schema, property, quality) — spec-first.
+5. Write unit tests for validators.
+6. Implement src/reviewer.js and src/evaluator.js.
+7. Run evaluator in simulation mode → cache responses.
+8. Run full harness → collect evidence.
+9. Repair if needed; re-run.
+10. Human review; write harness-log.md.
+
+## Risks
+
+R-01  Gemini API key unavailable → simulation mode covers harness runs.
+R-02  Rate limiting → exponential back-off + P-09 service-error handling.
+R-03  Model ignores JSON schema → responseMimeType forces JSON; fallback
+      to regex extraction.
+R-04  Semantic threshold too strict → threshold set at 0.70 (conservative).
